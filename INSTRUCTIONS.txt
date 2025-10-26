@@ -1,0 +1,23 @@
+INSTRUCTIONS FOR DOWNLOADING AND PREPARING DATA
+
+1. CREATE FOLDER
+   - Make sure you have a "raw" folder inside "data": data/raw/
+
+2. DOWNLOAD CARBON DATA
+   - Download from: https://usfs-public.box.com/shared/static/v861gwms9fq68sitl0r3vs2v3moxeu9x.zip
+   - Extract the file NLS_TotalEcosystemCarbon2020.tif
+   - Place it in: data/raw/NLS_TotalEcosystemCarbon2020.tif
+
+3. DOWNLOAD COUNTY DATA
+   - Download from: https://catalog.data.gov/dataset/tiger-line-shapefile-current-nation-u-s-county-and-equivalent-entities
+   - Extract all files that start with "tl_2024_us_county"
+   - Place all these files in: data/raw/
+
+4. VERIFY YOU HAVE THESE FILES IN data/raw/:
+   - NLS_TotalEcosystemCarbon2020.tif
+   - tl_2024_us_county.shp
+   - tl_2024_us_county.dbf
+   - tl_2024_us_county.prj
+   - And the rest of shapefile files
+
+You're ready! Now you can run the analysis.

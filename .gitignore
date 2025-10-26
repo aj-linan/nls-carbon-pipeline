@@ -1,0 +1,8 @@
+# Virtual environments
+.venv/
+
+# Raw data files(too heavy)
+/data/raw/*
+/data/raw/.*
+
+
