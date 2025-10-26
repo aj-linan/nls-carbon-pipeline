@@ -35,9 +35,9 @@ def load_filter_and_reproject():
 
     # Reprojection: 
     print(f"   -> Reprojecting vector data to raster's CRS ({TARGET_CRS})...")
-    nls_counties_albers = nls_counties.to_crs(TARGET_CRS)
-    
-    return nls_counties_albers
+    nls_counties_reproj = nls_counties.to_crs(TARGET_CRS)
+
+    return nls_counties_reproj
 
 
 def calculate_raw_sums(nls_counties_gdf):
@@ -84,14 +84,10 @@ def apply_all_conversions(nls_counties_gdf):
     """
     print("Step 3: Applying Area & Mass Conversions (Mg CO2e and Mg C)...")
 
-    # CALCULATE TOTAL CO2e MASS (Reference Column) ---
-
     # Result Column 1: Total Carbon Mass (Mg CO2e)
     nls_counties_gdf['total_carbon_co2e_mg'] = (
         nls_counties_gdf['raw_sum_co2e_per_acre'] * PIXEL_ACRE_FRACTION
     )
-
-    # CALCULATE CARBON EQUIVALENT (Mg C) ---
     
     # Result Column 2: Total Carbon Mass (Mg C)
     nls_counties_gdf['total_carbon_mg'] = (
@@ -111,7 +107,7 @@ def apply_all_conversions(nls_counties_gdf):
         'COUNTYFP': 'county_fips' 
     })
     
-    # Select only the required columns, INCLUDING 'geometry'
+    # Select only the required columns
     final_gdf = final_gdf[[
         'county_fips', 'county_name', 'state_fips', 'state_name',
         'total_carbon_co2e_mg', 'total_carbon_mg', 'geometry', 
@@ -138,7 +134,7 @@ def process_carbon_data():
         # 2. Calculate raw sums
         nls_counties_gdf = calculate_raw_sums(nls_counties_gdf)
             
-        # 3. Apply conversions and finalize output columns (keeping geometry)
+        # 3. Apply conversions and finalize output columns
         final_gdf = apply_all_conversions(nls_counties_gdf)
         
         print("\n--- Data processing successful. Data ready for spatial database loading. ---")
