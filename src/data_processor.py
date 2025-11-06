@@ -45,9 +45,6 @@ def calculate_raw_sums(nls_counties_gdf):
     Calculates the raw sum of carbon pixel density values (Mg CO2e/acre) 
     within each county polygon using zonal statistics.
     """
-    import os
-    import pandas as pd
-    from rasterstats import zonal_stats
 
     print("Step 2: Calculating Zonal Statistics (Raw Sum of Densities)...")
 
