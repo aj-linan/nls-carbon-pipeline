@@ -1,4 +1,5 @@
 import geopandas as gpd
+import pandas as pd
 from rasterstats import zonal_stats
 import os 
 
